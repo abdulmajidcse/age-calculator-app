@@ -39,6 +39,14 @@ export default function HomeScreen() {
     const start = new Date(dateOfBirth);
     const end = new Date(toDate);
 
+    if (start > end) {
+      Alert.alert(
+        "Error",
+        "Date of birth needs to be earlier than the age at date."
+      );
+      return;
+    }
+
     const [from, to] = start > end ? [end, start] : [start, end];
 
     let years = to.getFullYear() - from.getFullYear();
