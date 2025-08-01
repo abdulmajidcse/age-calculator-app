@@ -2,6 +2,7 @@ import DateTimePicker, {
   DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
 import { Stack } from "expo-router";
+import moment from "moment";
 import { useState } from "react";
 import {
   Alert,
@@ -36,10 +37,10 @@ export default function HomeScreen() {
   };
 
   const calculate = () => {
-    const start = new Date(dateOfBirth);
-    const end = new Date(toDate);
+    const start = moment(dateOfBirth);
+    const end = moment(toDate);
 
-    if (start > end) {
+    if (start.isAfter(end)) {
       Alert.alert(
         "Error",
         "Date of birth needs to be earlier than the age at date."
@@ -47,22 +48,11 @@ export default function HomeScreen() {
       return;
     }
 
-    const [from, to] = start > end ? [end, start] : [start, end];
+    const duration = moment.duration(end.diff(start));
 
-    let years = to.getFullYear() - from.getFullYear();
-    let months = to.getMonth() - from.getMonth();
-    let days = to.getDate() - from.getDate();
-
-    if (days < 0) {
-      const lastMonth = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
-      days += lastMonth;
-      months--;
-    }
-
-    if (months < 0) {
-      months += 12;
-      years--;
-    }
+    const years = duration.years();
+    const months = duration.months();
+    const days = duration.days();
 
     const message = `You're ${years} years, ${months} months, and ${days} days old. Thank you!`;
 
@@ -84,7 +74,7 @@ export default function HomeScreen() {
         <Text style={{ marginTop: 15 }}>Date of birth</Text>
         <Button
           onPress={() => setShowDateOfBirthPicker(true)}
-          title={dateOfBirth.toDateString()}
+          title={moment(dateOfBirth).format("DD-MM-YYYY")}
         />
         {showDateOfBirthPicker && (
           <DateTimePicker
@@ -98,7 +88,7 @@ export default function HomeScreen() {
         <Text style={{ marginTop: 15 }}>Age at the Date of</Text>
         <Button
           onPress={() => setShowToDatePicker(true)}
-          title={toDate.toDateString()}
+          title={moment(toDate).format("DD-MM-YYYY")}
         />
         {showToDatePicker && (
           <DateTimePicker
