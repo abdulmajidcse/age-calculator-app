@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "age-calculator",
+    "name": "Age Calculator",
     "slug": "age-calculator",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.abdulmajidcse.agecalculator"
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +38,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "86fd7b9f-ba20-4ba4-9530-9966dcb5dccd"
+      }
     }
   }
 }
